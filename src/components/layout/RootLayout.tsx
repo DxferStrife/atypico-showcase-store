@@ -72,7 +72,7 @@ export function RootLayout() {
       {/* Barra de anuncio superior de marca */}
       <div className="aty-announcement">
         <div className="aty-container aty-announcement__inner">
-          <span>DROP 03 // EDICIÓN LIMITADA</span>
+          <span>VERSIÓN 2.0 // DROP 03 · EDICIÓN LIMITADA<span>
           <span>ENVÍO ESTÁNDAR DESDE $3.50 · DESPACHO EN 24–48H</span>
         </div>
       </div>
@@ -84,7 +84,7 @@ export function RootLayout() {
             <span className="aty-brand__mark">A</span>
             <div>
               <span className="aty-brand__name">ATYPICO STUDIO</span>
-              <span className="aty-brand__sub">HEAVYWEIGHT APPAREL</span>
+              <span className="aty-brand__sub">HEAVYWEIGHT APPAREL · v2.0</span>
             </div>
           </Link>
 
