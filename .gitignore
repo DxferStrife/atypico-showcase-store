@@ -26,3 +26,12 @@ dist-ssr
 .harness/harness.db
 .harness/harness.db-shm
 .harness/harness.db-wal
+
+# Variables de entorno y backend local
+.env
+.env.*
+!.env.example
+backend/node_modules
+backend/.env
+backend/.env.*
+!backend/.env.example

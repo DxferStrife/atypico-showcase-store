@@ -2303,6 +2303,571 @@ select {
   border-top: 1px solid var(--border-subtle);
 }
 
+/* ---------- Picow — Asesor Conversacional de IA ---------- */
+.aty-ai-advisor {
+  scroll-margin-top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-brutal);
+}
+
+.aty-ai-advisor__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.aty-ai-advisor__title {
+  margin: var(--space-xs) 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.7vw, 2.1rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: var(--text-primary);
+}
+
+.aty-ai-advisor__lead {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.aty-ai-advisor__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.aty-ai-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.aty-ai-mode__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.aty-ai-mode select {
+  padding: 0.42rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.aty-ai-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-height: 290px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+}
+
+.aty-picow-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-ink);
+  color: var(--text-inverse);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1.5px solid var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.aty-picow-avatar--msg {
+  width: 34px;
+  height: 34px;
+  margin-top: 2px;
+}
+
+.aty-picow-empty {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-sm);
+}
+
+.aty-picow-empty__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.25rem 0.8rem 0.25rem 0.3rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.aty-picow-empty__title {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.aty-picow-empty__desc {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.aty-picow-starters {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  text-align: left;
+}
+
+.aty-picow-starter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.aty-picow-starter-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.aty-picow-starter-card:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aty-picow-starter-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-cta);
+}
+
+.aty-picow-starter-card__prompt {
+  font-size: 0.84rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+.aty-ai-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.aty-ai-row--user {
+  justify-content: flex-end;
+}
+
+.aty-ai-row--assistant {
+  justify-content: flex-start;
+}
+
+.aty-ai-msg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+}
+
+.aty-ai-msg--user {
+  max-width: 78%;
+  background-color: var(--bg-ink);
+  color: var(--text-inverse);
+  border: 1px solid var(--border-strong);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.aty-ai-msg--user .aty-ai-msg__meta {
+  color: var(--text-inverse-muted);
+}
+
+.aty-ai-msg--user .aty-ai-msg__text {
+  color: var(--text-inverse);
+}
+
+.aty-ai-msg--assistant {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-top-left-radius: var(--radius-sm);
+}
+
+.aty-picow-name {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.aty-ai-msg__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.aty-ai-source-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-ink);
+  color: var(--text-inverse);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.aty-ai-size-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--status-success-bg);
+  color: var(--status-success);
+  border: 1px solid var(--status-success);
+  font-weight: 700;
+}
+
+.aty-ai-msg__text {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-primary);
+}
+
+.aty-ai-structured {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.aty-ai-structured__headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.aty-ai-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+.aty-ai-mini-card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.aty-ai-mini-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.aty-ai-mini-card__media {
+  width: 88px;
+  height: 98px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-ink);
+}
+
+.aty-ai-mini-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aty-ai-mini-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.aty-ai-mini-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.aty-ai-mini-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-cta);
+}
+
+.aty-ai-mini-card__price {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.aty-ai-mini-card__title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.aty-ai-mini-card__title:hover {
+  color: var(--accent-cta);
+}
+
+.aty-ai-mini-card__reason {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+.aty-ai-mini-card__meta {
+  margin-top: auto;
+}
+
+.aty-ai-mini-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  padding-top: 0.2rem;
+}
+
+.aty-ai-tip {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--accent-cta);
+  background-color: var(--accent-soft);
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.aty-ai-tip strong {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-cta);
+}
+
+.aty-ai-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background-color: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.aty-ai-typing__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.aty-ai-typing__dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-cta);
+  animation: atyPicowDot 1.1s infinite ease-in-out;
+}
+
+.aty-ai-typing__dots span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.aty-ai-typing__dots span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes atyPicowDot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.aty-ai-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--status-error);
+  background-color: var(--status-error-bg);
+  color: var(--status-error);
+}
+
+.aty-ai-error strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.15rem;
+}
+
+.aty-ai-error p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.aty-ai-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.aty-ai-composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.aty-ai-composer:focus-within {
+  border-color: var(--accent-cta);
+  background-color: var(--bg-surface);
+}
+
+.aty-ai-composer__input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  resize: none;
+  min-height: 36px;
+  max-height: 132px;
+  line-height: 1.45;
+  padding: 0.15rem 0.25rem;
+}
+
+.aty-ai-composer__input:focus {
+  outline: none;
+}
+
+.aty-ai-composer__err {
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--status-error-bg);
+  color: var(--status-error);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.aty-ai-composer__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.aty-ai-composer__hint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.aty-ai-composer__hint kbd {
+  display: inline-block;
+  padding: 0.08rem 0.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-primary);
+}
+
+.aty-ai-form__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .aty-two-col,
@@ -2332,8 +2897,21 @@ select {
   }
 
   .aty-hero,
-  .aty-studio-band {
+  .aty-studio-band,
+  .aty-ai-advisor {
     padding: var(--space-lg);
+  }
+
+  .aty-picow-starters {
+    grid-template-columns: 1fr;
+  }
+
+  .aty-ai-msg--user {
+    max-width: 100%;
+  }
+
+  .aty-ai-cards {
+    grid-template-columns: 1fr;
   }
 
   .aty-hero__stats,
