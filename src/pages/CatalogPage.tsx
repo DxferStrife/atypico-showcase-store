@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { AiStylistSection } from '../components/ai/AiStylistSection';
 import { useProductsCatalog } from '../hooks/use-products';
 import { formatCurrency } from '../stores/use-cart-store';
 import type { Category, Size } from '../types/ecommerce';
@@ -186,6 +187,9 @@ export function CatalogPage() {
           </article>
         ))}
       </section>
+
+      {/* Asesor IA de Talla & Outfit */}
+      <AiStylistSection />
 
       {/* Catálogo filtrable */}
       <section id="catalogo" className="aty-catalog-section">

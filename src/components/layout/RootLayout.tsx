@@ -72,7 +72,7 @@ export function RootLayout() {
       {/* Barra de anuncio superior de marca */}
       <div className="aty-announcement">
         <div className="aty-container aty-announcement__inner">
-          <span>VERSIÓN 2.0 // DROP 03 · EDICIÓN LIMITADA</span>
+          <span>VERSIÓN 3.0 // PICOW AI STYLIST · EDICIÓN LIMITADA</span>
           <span>ENVÍO ESTÁNDAR DESDE $3.50 · DESPACHO EN 24–48H</span>
         </div>
       </div>
@@ -84,7 +84,7 @@ export function RootLayout() {
             <span className="aty-brand__mark">A</span>
             <div>
               <span className="aty-brand__name">ATYPICO STUDIO</span>
-              <span className="aty-brand__sub">HEAVYWEIGHT APPAREL · v2.0</span>
+              <span className="aty-brand__sub">HEAVYWEIGHT APPAREL · v3.0</span>
             </div>
           </Link>
 
@@ -98,6 +98,13 @@ export function RootLayout() {
             >
               Colección
             </NavLink>
+            <button
+              type="button"
+              className="aty-nav__link aty-nav__btn"
+              onClick={() => handleGoToSection('asesor-ia')}
+            >
+              Picow IA
+            </button>
             <button
               type="button"
               className="aty-nav__link aty-nav__btn"
@@ -188,6 +195,17 @@ export function RootLayout() {
               <li>Envío local estándar: $3.50 (24–48h)</li>
               <li>Envío nacional interprovincial: $5.00</li>
               <li>Pagos por transferencia directa verificada</li>
+              <li>
+                <a
+                  href="#asesor-ia"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleGoToSection('asesor-ia');
+                  }}
+                >
+                  Asesor IA de Outfit (Picow)
+                </a>
+              </li>
               <li>
                 <Link to="/carrito">Revisar mi bolsa ({totalCount})</Link>
               </li>
