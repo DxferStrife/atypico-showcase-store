@@ -7,6 +7,10 @@ on:
   pull_request:
     branches:
       - main
+    types:
+      - opened
+      - synchronize
+      - reopened
 
 jobs:
   quality-and-build:
@@ -47,7 +51,8 @@ jobs:
   deploy-s3:
     name: Desplegar a Amazon S3
     needs: quality-and-build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Desplegar únicamente desde main, excluyendo eventos de Pull Request y exigiendo compilación exitosa
+    if: success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
 
     steps:
